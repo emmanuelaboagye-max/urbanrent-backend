@@ -14,7 +14,7 @@ const app = express();
 
 // Middleware
 app.use(helmet());
-app.use(cors({ origin: '*', credentials: true }));
+app.use(cors({ origin: '*', methods: ['GET','POST','PUT','PATCH','DELETE','OPTIONS'], allowedHeaders: ['Content-Type','Authorization'] }));
 app.use(morgan('dev'));
 
 // Raw body for Paystack webhooks (must come before express.json)
